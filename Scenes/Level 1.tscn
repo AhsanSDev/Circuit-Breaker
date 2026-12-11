@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://2y1renpbbcm1"]
+
+[ext_resource type="Texture2D" uid="uid://f3avxehuhs2c" path="res://Circuit button/Button1.png" id="1_rwcms"]
+[ext_resource type="Texture2D" uid="uid://bnmgsswhgtd10" path="res://Circuit button/Button3.png" id="2_a2n4b"]
+[ext_resource type="Texture2D" uid="uid://d0meipuy52cya" path="res://Circuit button/Button2.png" id="3_6jqpp"]
+[ext_resource type="Script" uid="uid://dxwop37mcu1ef" path="res://Scripts/playing_button.gd" id="4_rwcms"]
+[ext_resource type="FontFile" uid="uid://dovyavsx7vfvn" path="res://addons/Daydream DEMO.otf" id="5_d5td6"]
+[ext_resource type="Script" uid="uid://dom53b5j5awt6" path="res://Scripts/game_manager.gd" id="6_a2n4b"]
+[ext_resource type="Texture2D" uid="uid://h4aptvpockwm" path="res://BGs/Menu-Wall-Tile.png" id="7_6jqpp"]
+
+[node name="Node2D" type="Node2D" unique_id=285157390]
+
+[node name="BG" type="TextureRect" parent="." unique_id=766001414]
+modulate = Color(0.92941177, 0.3372549, 0, 1)
+texture_filter = 1
+offset_left = -323.0832
+offset_top = -480.0
+offset_right = 293.41742
+offset_bottom = 26.666687
+scale = Vector2(3, 3)
+texture = ExtResource("7_6jqpp")
+stretch_mode = 1
+
+[node name="PlayingButton" type="TextureButton" parent="." unique_id=378160225]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 387.0
+offset_top = 98.0
+offset_right = 419.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(10, 10)
+texture_normal = ExtResource("1_rwcms")
+texture_pressed = ExtResource("2_a2n4b")
+texture_hover = ExtResource("3_6jqpp")
+script = ExtResource("4_rwcms")
+
+[node name="Label" type="Label" parent="." unique_id=833448621]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 305.5
+offset_right = 806.5
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_d5td6")
+theme_override_font_sizes/font_size = 60
+text = "Press me!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Point label" type="Label" parent="." unique_id=1173486712]
+unique_name_in_owner = true
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 340.0
+offset_top = 418.0
+offset_right = 756.0
+offset_bottom = 516.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_d5td6")
+theme_override_font_sizes/font_size = 60
+text = "Points: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameManager" type="Node" parent="." unique_id=1540488452]
+unique_name_in_owner = true
+script = ExtResource("6_a2n4b")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=145960360]
+position = Vector2(594, 323)
+zoom = Vector2(0.785, 0.785)
+
+[connection signal="pressed" from="PlayingButton" to="PlayingButton" method="_on_pressed"]

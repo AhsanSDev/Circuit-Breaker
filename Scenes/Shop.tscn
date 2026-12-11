@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cjj36gakth87y"]
+
+[ext_resource type="Texture2D" uid="uid://h4aptvpockwm" path="res://BGs/Menu-Wall-Tile.png" id="1_kjfcx"]
+
+[node name="Node2D" type="Node2D" unique_id=1229091581]
+
+[node name="BG" type="TextureRect" parent="." unique_id=576541752]
+modulate = Color(0.38431373, 0.2784314, 1, 1)
+texture_filter = 1
+offset_left = -204.84488
+offset_top = -131.0
+offset_right = 348.54544
+offset_bottom = 197.0
+scale = Vector2(3, 3)
+texture = ExtResource("1_kjfcx")
+stretch_mode = 1
+
+[node name="Camera2D" type="Camera2D" parent="BG" unique_id=1005127917]
+position = Vector2(268.61493, 157.33333)
+zoom = Vector2(0.785, 0.785)

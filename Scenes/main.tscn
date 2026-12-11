@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://bgxc2a5a1wasx"]
+
+[ext_resource type="Texture2D" uid="uid://h4aptvpockwm" path="res://BGs/Menu-Wall-Tile.png" id="1_jjgbg"]
+[ext_resource type="FontFile" uid="uid://dovyavsx7vfvn" path="res://addons/Daydream DEMO.otf" id="2_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://ban8godnj81kc" path="res://Electric sign.png" id="3_8gbba"]
+[ext_resource type="Texture2D" uid="uid://cnftqcwgi31jm" path="res://Lightbulb.png" id="3_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://f3avxehuhs2c" path="res://Circuit button/Button1.png" id="5_kry3j"]
+[ext_resource type="Texture2D" uid="uid://bnmgsswhgtd10" path="res://Circuit button/Button3.png" id="6_21xkr"]
+[ext_resource type="Texture2D" uid="uid://d0meipuy52cya" path="res://Circuit button/Button2.png" id="7_6bp64"]
+[ext_resource type="Script" uid="uid://c3t0utjmml4co" path="res://Scripts/texture_button.gd" id="8_344ge"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gbba"]
+bg_color = Color(0.9721163, 0.19666535, 0.32411075, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.8819366, 0.8819366, 0.88193643, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bo1nx"]
+
+[node name="MainMenu" type="Node2D" unique_id=1024700972]
+
+[node name="BG" type="TextureRect" parent="." unique_id=1620971212]
+texture_filter = 1
+offset_left = -204.84488
+offset_top = -131.0
+offset_right = 348.54544
+offset_bottom = 197.0
+scale = Vector2(3, 3)
+texture = ExtResource("1_jjgbg")
+stretch_mode = 1
+
+[node name="Title screen" type="Panel" parent="." unique_id=862128091]
+offset_left = 9.0
+offset_top = 22.0
+offset_right = 1139.0
+offset_bottom = 236.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8gbba")
+
+[node name="Label" type="Label" parent="Title screen" unique_id=377390397]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = 7.0
+offset_right = -11.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_bo1nx")
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxTexture_bo1nx")
+text = "Circuit Breaker"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Decor 2" type="Sprite2D" parent="." unique_id=199218169]
+texture_filter = 1
+position = Vector2(101.99998, 284)
+rotation = -0.34877107
+scale = Vector2(7, 7)
+texture = ExtResource("3_8gbba")
+
+[node name="Decor 1" type="Sprite2D" parent="." unique_id=1189241324]
+texture_filter = 1
+position = Vector2(1076, 123.00003)
+rotation = 0.24532817
+scale = Vector2(13.78125, 13.78125)
+texture = ExtResource("3_jjvhh")
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=540852013]
+texture_filter = 1
+offset_left = -21.999939
+offset_top = 345.0
+offset_right = 10.000061
+offset_bottom = 377.0
+scale = Vector2(10, 10)
+texture_normal = ExtResource("5_kry3j")
+texture_pressed = ExtResource("6_21xkr")
+texture_hover = ExtResource("7_6bp64")
+script = ExtResource("8_344ge")
+
+[node name="Play" type="Label" parent="." unique_id=1252398907]
+texture_filter = 1
+offset_left = 221.0
+offset_top = 447.0
+offset_right = 530.0
+offset_bottom = 560.0
+theme_override_fonts/font = ExtResource("2_bo1nx")
+theme_override_font_sizes/font_size = 60
+text = "Play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=549351657]
+position = Vector2(594, 323)
+zoom = Vector2(0.785, 0.785)
+
+[connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]
